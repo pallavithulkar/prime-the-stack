@@ -1,0 +1,367 @@
+/* ===============================================
+   THE STACK - Anatomy Layer Reveal
+   =============================================== */
+
+.the-stack-section {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+  background-color: var(--color-background);
+  color: var(--color-on-foreground);
+  box-sizing: border-box;
+}
+
+.the-stack-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============== AMBIENT ============== */
+.the-stack-ambient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.1) 0%,
+    rgba(217, 119, 6, 0.04) 50%,
+    transparent 70%
+  );
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.the-stack-haze {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+  z-index: 1;
+  animation: stackHazePulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes stackHazePulse {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+  100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.the-stack-ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  box-shadow: 0 0 10px var(--color-primary-light);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ember-1 { top: 25%; left: 20%; animation: stackEmber1 7s ease-in-out infinite; }
+.ember-2 { top: 60%; left: 80%; animation: stackEmber2 9s ease-in-out infinite 1.5s; }
+.ember-3 { top: 75%; left: 35%; animation: stackEmber1 8s ease-in-out infinite 3s; }
+
+@keyframes stackEmber1 {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-30px) scale(1.3); opacity: 0.3; }
+  100% { transform: translateY(-60px) scale(0.8); opacity: 0; }
+}
+
+@keyframes stackEmber2 {
+  0% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+  50% { transform: translateY(-25px) scale(1.2); opacity: 0.4; }
+  100% { transform: translateY(-50px) scale(0.7); opacity: 0; }
+}
+
+/* ============== HEADER ============== */
+.the-stack-header {
+  position: absolute;
+  top: var(--space-12);
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+}
+
+.the-stack-eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4em;
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.the-stack-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.1em;
+  color: var(--color-on-foreground);
+  margin: 0;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.the-stack-subtitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.3em;
+  color: var(--color-primary-light);
+  margin-top: var(--space-3);
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ============== PROGRESS ============== */
+.the-stack-progress {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-8);
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.2em;
+  color: var(--color-primary-light);
+  z-index: 10;
+}
+
+/* ============== LAYER STAGE ============== */
+.the-stack-layers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  height: 60vh;
+  z-index: 5;
+}
+
+.the-stack-layer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.layer-crop-container {
+  position: relative;
+  width: 420px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000000 50%, transparent 100%);
+  background: transparent;
+}
+
+.layer-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: contrast(1.5) brightness(0.95) saturate(1.15);
+  background: transparent;
+  user-select: none;
+}
+
+/* Specific layer positioning - all start at center, will animate */
+.the-stack-layer.bun {
+  z-index: 20;
+}
+
+.the-stack-layer.mayo {
+  z-index: 15;
+}
+
+.the-stack-layer.cheddar {
+  z-index: 10;
+}
+
+.the-stack-layer.patty {
+  z-index: 5;
+}
+
+/* Layer Labels */
+.layer-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Position labels at the side of each layer */
+.the-stack-layer.bun .layer-label {
+  top: 50%;
+  left: 100%;
+  transform: translate(20px, -50%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.the-stack-layer.mayo .layer-label {
+  top: 50%;
+  right: 100%;
+  transform: translate(-20px, -50%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+.the-stack-layer.cheddar .layer-label {
+  top: 50%;
+  left: 100%;
+  transform: translate(20px, -50%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.the-stack-layer.patty .layer-label {
+  top: 50%;
+  right: 100%;
+  transform: translate(-20px, -50%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+.layer-name {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.15em;
+  color: var(--color-on-foreground);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.layer-desc {
+  font-size: 10px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.2em;
+  color: var(--color-primary-light);
+  text-transform: uppercase;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1024px) {
+  .the-stack-title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .layer-crop-container {
+    width: 360px;
+    height: 95px;
+  }
+}
+
+@media (max-width: 768px) {
+  .the-stack-section {
+    height: 350vh;
+  }
+
+  .the-stack-header {
+    top: var(--space-8);
+  }
+
+  .the-stack-title {
+    font-size: var(--font-size-3xl);
+    letter-spacing: 0.08em;
+  }
+
+  .the-stack-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  .the-stack-progress {
+    top: var(--space-8);
+    right: var(--space-4);
+    font-size: var(--font-size-xs);
+  }
+
+  .the-stack-layers {
+    height: 50vh;
+    max-width: 100%;
+    padding: 0 var(--space-4);
+  }
+
+  .layer-crop-container {
+    width: 280px;
+    height: 75px;
+  }
+
+  .the-stack-layer.bun .layer-label,
+  .the-stack-layer.mayo .layer-label,
+  .the-stack-layer.cheddar .layer-label,
+  .the-stack-layer.patty .layer-label {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    margin-top: var(--space-3);
+    align-items: center;
+    text-align: center;
+  }
+
+  .layer-name {
+    font-size: var(--font-size-xs);
+  }
+
+  .layer-desc {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .the-stack-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .layer-crop-container {
+    width: 240px;
+    height: 65px;
+  }
+}
+
+/* ============== A11Y ============== */
+@media (prefers-reduced-motion: reduce) {
+  .the-stack-layer,
+  .layer-label,
+  .the-stack-header,
+  .the-stack-haze,
+  .the-stack-ember {
+    transition: none !important;
+    animation: none !important;
+  }
+}

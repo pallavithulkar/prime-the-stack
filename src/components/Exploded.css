@@ -1,0 +1,111 @@
+/* ===============================================
+   EXPLODED - Video 2 Cinematic Section
+   =============================================== */
+
+.exploded-section {
+  position: relative;
+  width: 100%;
+  height: 380vh;
+  background-color: var(--color-background);
+}
+
+.exploded-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exploded-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: var(--color-background);
+}
+
+/* ============== LOADING ============== */
+.exploded-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.exploded-loading-text {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.3em;
+  color: var(--color-muted-foreground);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ============== EDITORIAL HEADER ============== */
+.exploded-header {
+  position: absolute;
+  top: var(--space-12);
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+}
+
+.exploded-eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4em;
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.exploded-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.08em;
+  color: var(--color-on-foreground);
+  margin: 0;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1024px) {
+  .exploded-title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .exploded-header {
+    top: var(--space-10);
+  }
+
+  .exploded-title {
+    font-size: var(--font-size-2xl);
+    letter-spacing: 0.06em;
+  }
+
+  .exploded-eyebrow {
+    font-size: 10px;
+  }
+}

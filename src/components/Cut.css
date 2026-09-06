@@ -1,0 +1,375 @@
+/* ===============================================
+   PREMIUM CUT SECTION - Design System v2.0
+   =============================================== */
+
+.cut-section {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+  background-color: var(--color-background);
+  color: var(--color-on-foreground);
+  box-sizing: border-box;
+}
+
+.cut-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* ============== HEADER ============== */
+.cut-header {
+  position: absolute;
+  top: var(--space-14);
+  left: var(--space-16);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  pointer-events: none;
+}
+
+.cut-eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.cut-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+
+.cut-subtitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.25em;
+  color: var(--color-accent-light);
+  margin-top: var(--space-4);
+  text-transform: uppercase;
+}
+
+/* ============== AMBIENT GLOW ============== */
+.cut-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.11) 0%,
+    rgba(217, 119, 6, 0.04) 50%,
+    transparent 70%
+  );
+  filter: blur(75px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============== HORIZONTAL TRACK ============== */
+.cut-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  width: max-content;
+  will-change: transform;
+  z-index: 5;
+}
+
+.cut-panel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-16);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cut-panel.active {
+  opacity: 1;
+  transform: scale(1.04);
+  pointer-events: auto;
+}
+
+.cut-panel.inactive {
+  opacity: 0;
+  transform: scale(0.88);
+  pointer-events: none;
+}
+
+.cut-panel-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+  margin-top: var(--space-8);
+}
+
+/* ============== IMAGE STAGE ============== */
+.cut-img-stage {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cut-crop-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000000 40%, rgba(0, 0, 0, 0.5) 70%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000000 40%, rgba(0, 0, 0, 0.5) 70%, transparent 95%);
+  background: transparent;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cut-ingredient-img {
+  width: 580px;
+  max-height: 380px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: contrast(1.6) brightness(0.92) saturate(1.1);
+  background: transparent;
+}
+
+/* ============== INFO BLOCK ============== */
+.cut-info-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: var(--space-5);
+  max-width: 580px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.cut-num-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.25em;
+  color: var(--color-accent-light);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.cut-divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.cut-item-name {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cut-item-desc {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-top: var(--space-2);
+}
+
+.cut-item-detail {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.5);
+  line-height: var(--line-height-relaxed);
+  margin-top: var(--space-3);
+  max-width: 480px;
+}
+
+/* ============== TIMELINE ============== */
+.cut-timeline-bar {
+  position: absolute;
+  bottom: var(--space-11);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  z-index: 20;
+}
+
+.cut-timeline-num {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.15em;
+  color: var(--color-accent-light);
+}
+
+.cut-timeline-slash,
+.cut-timeline-total {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cut-progress-track {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-left: var(--space-2);
+}
+
+.cut-progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1024px) {
+  .cut-header {
+    left: var(--space-8);
+    top: var(--space-10);
+  }
+}
+
+@media (max-width: 768px) {
+  .cut-section {
+    height: auto;
+    padding: var(--space-16) 0;
+  }
+
+  .cut-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .cut-header {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    text-align: center;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding: 0 var(--space-4);
+  }
+
+  .cut-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .cut-subtitle {
+    font-size: var(--font-size-xs);
+    margin-top: var(--space-2);
+  }
+
+  .cut-track {
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--space-3) var(--space-4);
+    box-sizing: border-box;
+  }
+
+  .cut-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cut-panel {
+    width: 88vw;
+    height: auto;
+    scroll-snap-align: center;
+    padding: 0 var(--space-3);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cut-panel-content {
+    margin-top: 0;
+  }
+
+  .cut-img-stage {
+    max-width: 320px;
+    height: 240px;
+  }
+
+  .cut-ingredient-img {
+    width: 280px;
+    max-height: 200px;
+  }
+
+  .cut-item-name {
+    font-size: var(--font-size-xl);
+  }
+
+  .cut-item-detail {
+    font-size: var(--font-size-sm);
+  }
+
+  .cut-timeline-bar {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    margin: var(--space-6) auto 0;
+  }
+
+  .cut-progress-track {
+    width: 160px;
+  }
+}
+
+/* ============== A11Y ============== */
+@media (prefers-reduced-motion: reduce) {
+  .cut-panel,
+  .cut-crop-container,
+  .cut-progress-fill {
+    transition: none;
+  }
+}

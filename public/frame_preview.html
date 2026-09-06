@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #000; color: #fff; font-family: sans-serif; padding: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .card { text-align: center; }
+  img { width: 100%; border: 1px solid #333; }
+</style>
+</head>
+<body>
+  <h1>Video 2 Frames Preview</h1>
+  <div className="grid" id="grid"></div>
+  <script>
+    const grid = document.getElementById('grid');
+    const keyFrames = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+    keyFrames.forEach(idx => {
+      const pad = String(idx).padStart(3, '0');
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<p>Frame ${idx}</p><img src="/frames/video%202%20frames/frames_2026-09-03T07-31-13/${pad}.jpg" />`;
+      grid.appendChild(div);
+    });
+  </script>
+</body>
+</html>

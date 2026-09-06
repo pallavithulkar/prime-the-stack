@@ -1,0 +1,268 @@
+/* ===============================================
+   PREMIUM SEAR SECTION - Design System v2.0
+   =============================================== */
+
+.sear-section {
+  position: relative;
+  width: 100%;
+  height: 350vh;
+  background-color: var(--color-background);
+  color: var(--color-on-foreground);
+  box-sizing: border-box;
+}
+
+.sear-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-6);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+/* ============== HEADER ============== */
+.sear-header {
+  text-align: center;
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.sear-eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.sear-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.sear-subtitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.25em;
+  color: var(--color-primary-light);
+  margin-top: var(--space-2);
+  text-transform: uppercase;
+}
+
+/* ============== GAUGE WRAPPER ============== */
+.sear-gauge-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.sear-heat-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(239, 68, 68, 0.45) 0%,
+    rgba(245, 158, 11, 0.25) 45%,
+    transparent 75%
+  );
+  filter: blur(45px);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.sear-flame-canvas {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 240px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sear-svg {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: visible;
+}
+
+/* ============== CENTER READOUT ============== */
+.sear-center-readout {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sear-number-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.sear-number {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-6xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sear-unit {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-light);
+  margin-left: var(--space-1);
+}
+
+/* ============== STATE MESSAGES ============== */
+.sear-state-container {
+  position: relative;
+  height: 24px;
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sear-state {
+  position: absolute;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.sear-state.raw {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.sear-state.searing {
+  color: var(--color-accent-light);
+}
+
+.sear-state.max-flavour {
+  color: var(--color-primary-light);
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1024px) {
+  .sear-title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .sear-number {
+    font-size: var(--font-size-5xl);
+  }
+
+  .sear-unit {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .sear-section {
+    height: 350vh;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .sear-container {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    padding: var(--space-5) var(--space-4);
+    overflow: hidden;
+  }
+
+  .sear-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .sear-gauge-wrap {
+    max-width: 300px;
+    margin-top: var(--space-3);
+  }
+
+  .sear-number {
+    font-size: var(--font-size-4xl);
+  }
+
+  .sear-unit {
+    font-size: var(--font-size-xl);
+  }
+
+  .sear-state {
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.2em;
+  }
+
+  .sear-heat-glow {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sear-number {
+    font-size: var(--font-size-3xl);
+  }
+
+  .sear-unit {
+    font-size: var(--font-size-lg);
+  }
+
+  .sear-title {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* ============== A11Y ============== */
+@media (prefers-reduced-motion: reduce) {
+  .sear-heat-glow {
+    transition: none;
+  }
+}

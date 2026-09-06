@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Thulkar/.claude/skills/ui-ux-pro-max/scripts/**)",
+      "Read(//c/Users/Thulkar/.claude/skills/ui-ux-pro-max/**)"
+    ]
+  }
+}
