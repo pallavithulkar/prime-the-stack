@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Sear.css';
@@ -272,68 +272,69 @@ export default function Sear() {
   const embersRef = useRef(Array.from({ length: MAX_EMBERS }, createEmber));
   const timeRef = useRef(0);
   const lastPRef = useRef(-1); // Track last p so we skip unnecessary renders
+  const renderFrameRef = useRef(null);
 
   const R = 140;
   const arcLength = (2 * Math.PI * R * 270) / 360;
 
-  // ── Frame render function ──────────────────────────────────────────────────
-  const renderFrame = useCallback(() => {
-    const canvas = flameCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-
-    if (width === 0 || height === 0) return;
-
-    if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-    }
-
-    const p = flameProgressRef.current;
-
-    // Skip if progress hasn't changed (avoids unnecessary GPU work)
-    if (Math.abs(p - lastPRef.current) < 0.001 && p > 0) {
-      rafIdRef.current = requestAnimationFrame(renderFrame);
-      return;
-    }
-    lastPRef.current = p;
-
-    timeRef.current += 0.022;
-
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, width, height);
-
-    if (p > 0.015) {
-      ctx.globalCompositeOperation = 'source-over';
-
-      // Layer order: heat glow → wisps (back) → planes (mid) → embers (front)
-      drawHeatGlow(ctx, width, height, p);
-      drawWisps(ctx, wispsRef.current, width, height, p, timeRef.current);
-
-      ctx.globalCompositeOperation = 'screen';
-      drawPlanes(ctx, planesRef.current, width, height, p, timeRef.current);
-      drawEmbers(ctx, embersRef.current, width, height, p, timeRef.current);
-
-      ctx.globalCompositeOperation = 'source-over';
-      drawHeatWave(ctx, width, height, p, timeRef.current);
-    } else {
-      // No fire — always clear when cold
-      ctx.clearRect(0, 0, width, height);
-    }
-
-    ctx.restore();
-    rafIdRef.current = requestAnimationFrame(renderFrame);
-  }, []);
-
   // ── Canvas effect setup — one-time particle init + render loop ───────────────
   useEffect(() => {
+    const renderFrame = () => {
+      const canvas = flameCanvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+
+      if (width === 0 || height === 0) return;
+
+      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+      }
+
+      const p = flameProgressRef.current;
+
+      // Skip if progress hasn't changed (avoids unnecessary GPU work)
+      if (Math.abs(p - lastPRef.current) < 0.001 && p > 0) {
+        rafIdRef.current = requestAnimationFrame(renderFrame);
+        return;
+      }
+      lastPRef.current = p;
+
+      timeRef.current += 0.022;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      if (p > 0.015) {
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Layer order: heat glow → wisps (back) → planes (mid) → embers (front)
+        drawHeatGlow(ctx, width, height, p);
+        drawWisps(ctx, wispsRef.current, width, height, p, timeRef.current);
+
+        ctx.globalCompositeOperation = 'screen';
+        drawPlanes(ctx, planesRef.current, width, height, p, timeRef.current);
+        drawEmbers(ctx, embersRef.current, width, height, p, timeRef.current);
+
+        ctx.globalCompositeOperation = 'source-over';
+        drawHeatWave(ctx, width, height, p, timeRef.current);
+      } else {
+        // No fire — always clear when cold
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      ctx.restore();
+      rafIdRef.current = requestAnimationFrame(renderFrame);
+    };
+
+    renderFrameRef.current = renderFrame;
     // Kick off the render loop immediately
     rafIdRef.current = requestAnimationFrame(renderFrame);
 
@@ -343,7 +344,7 @@ export default function Sear() {
       flameProgressRef.current = 0;
       lastPRef.current = -1;
     };
-  }, [renderFrame]);
+  }, []);
 
   // ── Performance: Pause when offscreen / tab hidden ──────────────────────────
   useEffect(() => {
@@ -361,9 +362,9 @@ export default function Sear() {
             cancelAnimationFrame(rafIdRef.current);
             rafIdRef.current = null;
           }
-        } else if (!rafIdRef.current) {
+        } else if (!rafIdRef.current && renderFrameRef.current) {
           // Resume when back in view
-          rafIdRef.current = requestAnimationFrame(renderFrame);
+          rafIdRef.current = requestAnimationFrame(renderFrameRef.current);
         }
       },
       { threshold: 0.05 }
@@ -377,8 +378,8 @@ export default function Sear() {
           cancelAnimationFrame(rafIdRef.current);
           rafIdRef.current = null;
         }
-      } else if (!rafIdRef.current && isRunningRef.current) {
-        rafIdRef.current = requestAnimationFrame(renderFrame);
+      } else if (!rafIdRef.current && isRunningRef.current && renderFrameRef.current) {
+        rafIdRef.current = requestAnimationFrame(renderFrameRef.current);
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -387,7 +388,7 @@ export default function Sear() {
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [renderFrame]);
+  }, []);
 
   // ── GSAP Scroll-driven temperature & arc animation ──────────────────────────
   useEffect(() => {

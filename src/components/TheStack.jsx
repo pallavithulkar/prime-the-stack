@@ -220,7 +220,7 @@ export default function TheStack() {
 
         {/* Layer Container */}
         <div className="the-stack-layers">
-          {LAYERS.map((layer, idx) => (
+          {LAYERS.map((layer) => (
             <div
               key={layer.id}
               ref={setLayerRef}

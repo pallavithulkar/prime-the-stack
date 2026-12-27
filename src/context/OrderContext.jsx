@@ -30,7 +30,7 @@ const getInitialCart = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : [];
-  } catch (e) {
+  } catch {
     return [];
   }
 };
@@ -182,6 +182,7 @@ export function OrderProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useOrder() {
   const context = useContext(OrderContext);
   if (!context) {

@@ -7,14 +7,17 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
-    minify: 'esbuild',
     rollupOptions: {
       output: {
-        manualChunks: {
+        manualChunks(id) {
           // Split heavy vendor code so the shell loads instantly and animations
           // (GSAP / motion) are downloaded in parallel with the app.
-          vendor: ['react', 'react-dom'],
-          motion: ['gsap', 'motion'],
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+            return 'vendor';
+          }
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/motion')) {
+            return 'motion';
+          }
         },
       },
     },
