@@ -1,9 +1,9 @@
-# PRIME · The Stack — Premium Wagyu Burger Experience
+﻿# PRIME · The Stack — Premium Wagyu Burger Experience
 
 > A cinematic, scroll-driven microsite for a fictional premium burger brand.
 > Built with React 19, Vite, GSAP, and a hand-crafted editorial design system.
 
-[🌐 Live Site](https://pallavithulkar.github.io/prime-the-stack) · [📂 View Frames](#frames)
+[🌐 Live Site](https://prime-the-stack.vercel.app/) · [📂 View Frames](#frames)
 
 ---
 
