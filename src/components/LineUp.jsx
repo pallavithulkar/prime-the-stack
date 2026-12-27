@@ -40,14 +40,6 @@ export default function LineUp() {
   const headerRef = useRef(null);
   const cardRefs = useRef([]);
 
-  cardRefs.current = [];
-
-  const addToCardRefs = (el) => {
-    if (el && !cardRefs.current.includes(el)) {
-      cardRefs.current.push(el);
-    }
-  };
-
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -155,7 +147,7 @@ export default function LineUp() {
           {BURGERS.map((burger, idx) => (
             <div
               key={burger.id}
-              ref={addToCardRefs}
+              ref={(el) => { cardRefs.current[idx] = el; }}
               className={`lineup-card ${burger.isSignature ? 'signature' : ''}`}
               onMouseMove={(e) => handleMouseMove(e, idx)}
               onMouseLeave={() => handleMouseLeave(idx)}

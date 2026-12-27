@@ -25,8 +25,6 @@ export default function OrderDrawer() {
     clearConfirmation
   } = useOrder();
 
-  if (!isCartOpen && !confirmationOrder) return null;
-
   // A11y: close drawer with Escape key + restore focus to the trigger (order button) on close
   const panelRef = useRef(null);
   const previousActiveElementRef = useRef(null);
@@ -69,6 +67,8 @@ export default function OrderDrawer() {
       }
     };
   }, [isCartOpen, setIsCartOpen]);
+
+  if (!isCartOpen && !confirmationOrder) return null;
 
   return (
     <>

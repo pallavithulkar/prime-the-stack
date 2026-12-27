@@ -37,5 +37,8 @@ lerna-debug.log*
 # Vite cache
 .vite/
 
+# Local Agent Skills
+.agents/skills/
+
 # Frame source archives (kept locally for re-rendering; not needed in repo)
 frames_*.zip

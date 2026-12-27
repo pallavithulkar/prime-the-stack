@@ -109,6 +109,13 @@ To regenerate frames from source video:
 
 ---
 
+## 📌 Known Limitations & Future Improvements
+
+- **Client-Side Order Flow:** Cart state and order confirmation (`PRIME-XXXX`) are persisted in `localStorage` without a backend order API or payment gateway.
+- **Hosting Path:** Default Vite `base: '/'` targets root-domain hosts (Vercel / Netlify). If deploying to a GitHub Pages project subpath, set `base: '/prime-the-stack/'` in `vite.config.js`.
+
+---
+
 ## 📄 License
 
 MIT © 2026 PRIME · The Stack
