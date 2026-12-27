@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './TheStack.css';
@@ -10,28 +10,28 @@ const LAYERS = [
     id: 'bun',
     name: 'BRIOCHE BUN',
     desc: 'Golden butter crown',
-    image: '/images/15_ingredient_brioche-bun.webp.png',
+    image: '/images/15_ingredient_brioche-bun.webp.png?v=2',
     stackOrder: 4,
   },
   {
     id: 'mayo',
     name: 'TRUFFLE MAYO',
     desc: 'Perigord black',
-    image: '/images/11_ingredient_truffle-mayo.webp.png',
+    image: '/images/11_ingredient_truffle-mayo.webp.png?v=2',
     stackOrder: 3,
   },
   {
     id: 'cheddar',
     name: 'AGED CHEDDAR',
     desc: '12 months cave-aged',
-    image: '/images/09_ingredient_aged-cheddar.webp.png',
+    image: '/images/09_ingredient_aged-cheddar.webp.png?v=2',
     stackOrder: 2,
   },
   {
     id: 'patty',
     name: 'WAGYU PATTY',
     desc: '100% A5 Japanese',
-    image: '/images/08_ingredient_wagyu-patty.webp.png',
+    image: '/images/08_ingredient_wagyu-patty.webp.png?v=2',
     stackOrder: 1,
   },
 ];

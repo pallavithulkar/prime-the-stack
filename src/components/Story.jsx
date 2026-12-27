@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useOrder } from '../context/OrderContext';
@@ -172,7 +172,7 @@ export default function Story() {
 
           <div className="story-crop-container">
             <img
-              src="/images/07_hero_the-prime.webp.png"
+              src="/images/07_hero_the-prime.webp.png?v=2"
               alt="PRIME Signature Wagyu Burger"
               className="story-hero-img"
               loading="lazy"

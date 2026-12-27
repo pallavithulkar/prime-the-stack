@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const FRAME_COUNT = 200;
 
 const getFramePath = (index) =>
-  `/frames/video1%20frames/frames_2026-09-03T05-45-05/${String(index).padStart(3, '0')}.jpg`;
+  `/frames/video1%20frames/frames_2026-09-03T05-45-05/${String(index).padStart(3, '0')}.jpg?v=2`;
 
 export default function ScrollStage() {
   const [loadProgress, setLoadProgress] = useState(0);

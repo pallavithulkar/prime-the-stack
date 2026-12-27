@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+﻿import { createContext, useContext, useState, useEffect } from 'react';
 
 const OrderContext = createContext();
 
@@ -113,7 +113,7 @@ export function OrderProvider({ children }) {
       name: 'CUSTOM STACK',
       price: calculatedPrice,
       qty: 1,
-      image: '/images/07_hero_the-prime.webp.png',
+      image: '/images/07_hero_the-prime.webp.png?v=2',
       description: selectedList.join(' · '),
       isCustom: true,
       ingredientsList: selectedList

@@ -1,4 +1,4 @@
-import { useOrder } from '../context/OrderContext';
+﻿import { useOrder } from '../context/OrderContext';
 import { useEffect, useRef } from 'react';
 import './MenuOverlay.css';
 
@@ -9,7 +9,7 @@ const MENU_ITEMS = [
     price: 28,
     description: 'Smoked Bacon · Aged Cheddar',
     detail: 'Double Wagyu patty, 8-hour applewood smoked bacon, cave-aged cheddar, smoked aioli on toasted brioche.',
-    image: '/images/01_hero_the-smoke.webp.png'
+    image: '/images/01_hero_the-smoke.webp.png?v=2'
   },
   {
     id: 'the-classic',
@@ -17,7 +17,7 @@ const MENU_ITEMS = [
     price: 38,
     description: 'Wagyu Smash · Clean Menu Shot',
     detail: '100% Wagyu smash patty, vintage English cheddar, house dill pickles, secret sauce on signature crown.',
-    image: '/images/02_hero_the-classic.webp.png'
+    image: '/images/02_hero_the-classic.webp.png?v=2'
   },
   {
     id: 'the-truffle',
@@ -25,7 +25,7 @@ const MENU_ITEMS = [
     price: 48,
     description: 'Black Truffle · Truffle Mayo',
     detail: 'Wagyu patty infused with shaved French Périgord black winter truffle, truffle aioli, caramelised onions.',
-    image: '/images/03_hero_the-truffle.webp.png'
+    image: '/images/03_hero_the-truffle.webp.png?v=2'
   }
 ];
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useOrder } from '../context/OrderContext';
@@ -12,7 +12,7 @@ const BURGERS = [
     name: 'THE SMOKE',
     price: '$28',
     ingredients: 'Smoked Bacon · Aged Cheddar',
-    image: '/images/01_hero_the-smoke.webp.png',
+    image: '/images/01_hero_the-smoke.webp.png?v=2',
     tag: 'Smoked'
   },
   {
@@ -20,7 +20,7 @@ const BURGERS = [
     name: 'THE CLASSIC',
     price: '$38',
     ingredients: 'Wagyu Smash · Clean Menu Shot',
-    image: '/images/02_hero_the-classic.webp.png',
+    image: '/images/02_hero_the-classic.webp.png?v=2',
     isSignature: true,
     tag: 'Signature Selection'
   },
@@ -29,7 +29,7 @@ const BURGERS = [
     name: 'THE TRUFFLE',
     price: '$48',
     ingredients: 'Black Truffle · Truffle Mayo',
-    image: '/images/03_hero_the-truffle.webp.png',
+    image: '/images/03_hero_the-truffle.webp.png?v=2',
     tag: 'Reserve'
   }
 ];

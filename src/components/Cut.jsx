@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Cut.css';
@@ -13,7 +13,7 @@ const INGREDIENTS = [
     tag: '100% WAGYU',
     desc: 'MAILLARD SEAR',
     detail: 'A5 Japanese Wagyu blend ground to an 80/20 lean-to-fat ratio. Seared on 260°C heavy cast iron for deep caramelised crust.',
-    image: '/images/08_ingredient_wagyu-patty.webp.png'
+    image: '/images/08_ingredient_wagyu-patty.webp.png?v=2'
   },
   {
     id: 'cheddar',
@@ -22,7 +22,7 @@ const INGREDIENTS = [
     tag: 'AGED 12 MONTHS',
     desc: 'MELTED SLOW',
     detail: 'Sharp vintage English cheddar, cave-aged 12 months. Slow melted directly over the searing wagyu patty.',
-    image: '/images/09_ingredient_aged-cheddar.webp.png'
+    image: '/images/09_ingredient_aged-cheddar.webp.png?v=2'
   },
   {
     id: 'bacon',
@@ -31,7 +31,7 @@ const INGREDIENTS = [
     tag: 'APPLEWOOD',
     desc: 'SLOW SMOKED',
     detail: 'Thick-cut pork belly cured with sea salt and smoked 8 hours over natural applewood timber.',
-    image: '/images/10_ingredient_smoked-bacon.webp.png'
+    image: '/images/10_ingredient_smoked-bacon.webp.png?v=2'
   },
   {
     id: 'mayo',
@@ -40,7 +40,7 @@ const INGREDIENTS = [
     tag: 'PERIGORD BLACK',
     desc: 'EMULSIFIED',
     detail: 'House-made aioli infused with shaved French black winter truffle and cold-pressed extra virgin olive oil.',
-    image: '/images/11_ingredient_truffle-mayo.webp.png'
+    image: '/images/11_ingredient_truffle-mayo.webp.png?v=2'
   },
   {
     id: 'onion',
@@ -49,7 +49,7 @@ const INGREDIENTS = [
     tag: 'SLOW COOKED',
     desc: 'SWEET SAVOURY',
     detail: 'Thinly sliced sweet yellow onions slow-caramelised in grass-fed butter for 4 hours until jammy and rich.',
-    image: '/images/13_ingredient_caramelised-onion.webp.png'
+    image: '/images/13_ingredient_caramelised-onion.webp.png?v=2'
   },
   {
     id: 'pickle',
@@ -58,7 +58,7 @@ const INGREDIENTS = [
     tag: 'DILL BRINE',
     desc: 'ACID BALANCE',
     detail: 'Crisp English cucumbers quick-pickled in organic apple cider vinegar, fresh dill, and mustard seeds.',
-    image: '/images/14_ingredient_house-pickle.webp.png'
+    image: '/images/14_ingredient_house-pickle.webp.png?v=2'
   },
   {
     id: 'bun',
@@ -67,7 +67,7 @@ const INGREDIENTS = [
     tag: 'GOLDEN BUTTER',
     desc: 'TOASTED CROWN',
     detail: 'Artisanal butter brioche baked daily, lightly glazed and toasted on the grill face to seal every juice.',
-    image: '/images/15_ingredient_brioche-bun.webp.png'
+    image: '/images/15_ingredient_brioche-bun.webp.png?v=2'
   }
 ];
 

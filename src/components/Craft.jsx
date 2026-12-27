@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useOrder } from '../context/OrderContext';
@@ -7,13 +7,13 @@ import './Craft.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const INGREDIENTS = [
-  { id: 'bun', name: 'BRIOCHE BUN', subtitle: 'GOLDEN CROWN', price: 4, image: '/images/15_ingredient_brioche-bun.webp.png' },
-  { id: 'patty', name: 'WAGYU PATTY', subtitle: '100% A5', price: 12, image: '/images/08_ingredient_wagyu-patty.webp.png' },
-  { id: 'cheddar', name: 'AGED CHEDDAR', subtitle: '12 MONTHS', price: 5, image: '/images/09_ingredient_aged-cheddar.webp.png' },
-  { id: 'bacon', name: 'SMOKED BACON', subtitle: 'APPLEWOOD', price: 6, image: '/images/10_ingredient_smoked-bacon.webp.png' },
-  { id: 'mayo', name: 'TRUFFLE MAYO', subtitle: 'PERIGORD', price: 4, image: '/images/11_ingredient_truffle-mayo.webp.png' },
-  { id: 'pickle', name: 'DILL PICKLE', subtitle: 'HOUSE BRINE', price: 3, image: '/images/14_ingredient_house-pickle.webp.png' },
-  { id: 'onion', name: 'CARAMEL ONION', subtitle: 'SLOW COOKED', price: 3, image: '/images/13_ingredient_caramelised-onion.webp.png' }
+  { id: 'bun', name: 'BRIOCHE BUN', subtitle: 'GOLDEN CROWN', price: 4, image: '/images/15_ingredient_brioche-bun.webp.png?v=2' },
+  { id: 'patty', name: 'WAGYU PATTY', subtitle: '100% A5', price: 12, image: '/images/08_ingredient_wagyu-patty.webp.png?v=2' },
+  { id: 'cheddar', name: 'AGED CHEDDAR', subtitle: '12 MONTHS', price: 5, image: '/images/09_ingredient_aged-cheddar.webp.png?v=2' },
+  { id: 'bacon', name: 'SMOKED BACON', subtitle: 'APPLEWOOD', price: 6, image: '/images/10_ingredient_smoked-bacon.webp.png?v=2' },
+  { id: 'mayo', name: 'TRUFFLE MAYO', subtitle: 'PERIGORD', price: 4, image: '/images/11_ingredient_truffle-mayo.webp.png?v=2' },
+  { id: 'pickle', name: 'DILL PICKLE', subtitle: 'HOUSE BRINE', price: 3, image: '/images/14_ingredient_house-pickle.webp.png?v=2' },
+  { id: 'onion', name: 'CARAMEL ONION', subtitle: 'SLOW COOKED', price: 3, image: '/images/13_ingredient_caramelised-onion.webp.png?v=2' }
 ];
 
 const DEFAULT_ACTIVE = ['bun', 'patty', 'cheddar', 'bacon', 'mayo', 'pickle', 'onion'];
@@ -260,7 +260,7 @@ export default function Craft() {
                 <div className="craft-stack-layer bun-bottom">
                   <div className="layer-crop-container">
                     <img
-                      src="/images/15_ingredient_brioche-bun.webp.png"
+                      src="/images/15_ingredient_brioche-bun.webp.png?v=2"
                       alt="Bun Bottom"
                       className="craft-layer-img bun-bottom-img"
                       draggable="false"
