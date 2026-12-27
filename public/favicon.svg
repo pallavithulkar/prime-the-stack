@@ -1,3 +1,22 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0147c203e2c02f7694a84f58e6c919c5b22eec761e1e82f7f43b93d2cfb9f0de
-size 920
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- PRIME · The Stack — Premium Favicon -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+  <!-- Top bun -->
+  <path d="M14 30c0-10 8-18 18-18s18 8 18 18" fill="url(#g)"/>
+  <!-- Patty band -->
+  <rect x="12" y="32" width="40" height="9" rx="2" fill="#7c2d12"/>
+  <!-- Bottom bun -->
+  <rect x="14" y="42" width="36" height="10" rx="5" fill="url(#g)"/>
+  <!-- Sesame dots -->
+  <circle cx="24" cy="20" r="1.5" fill="#fff7ed"/>
+  <circle cx="32" cy="16" r="1.5" fill="#fff7ed"/>
+  <circle cx="40" cy="20" r="1.5" fill="#fff7ed"/>
+  <circle cx="46" cy="26" r="1.5" fill="#fff7ed"/>
+  <circle cx="20" cy="26" r="1.5" fill="#fff7ed"/>
+</svg>
