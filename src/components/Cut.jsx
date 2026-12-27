@@ -158,7 +158,7 @@ export default function Cut() {
                         src={item.image}
                         alt={item.name}
                         className="cut-ingredient-img"
-                        loading="lazy"
+                        loading="eager"
                         draggable="false"
                       />
                     </div>

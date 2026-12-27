@@ -231,7 +231,7 @@ export default function TheStack() {
                   src={layer.image}
                   alt={layer.name}
                   className="layer-image"
-                  loading="lazy"
+                  loading="eager"
                   draggable="false"
                 />
               </div>
